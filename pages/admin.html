@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo - La Jalisco</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body { background-color: #0b0b0b; color: #f5f5f5; font-family: system-ui, sans-serif; }
+        .admin-wrap { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+        .card-admin { background: #161616; border: 1px solid #333; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .card-admin h1, .card-admin h2, .card-admin h3 { color: #D4AF37; margin-top: 0; }
+        .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 1.5rem; border-bottom: 1px solid #333; padding-bottom: 1rem; }
+        .tab-btn { background: #222; color: #fff; border: 1px solid #444; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        .tab-btn.activo { background: #D4AF37; color: #000; border-color: #D4AF37; }
+        .campo { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+        .campo label { color: #ccc; font-size: 0.9rem; }
+        .campo input, .campo select, .campo textarea { background: #0d0d0d; border: 1px solid #444; color: #fff; padding: 10px; border-radius: 8px; font-size: 1rem; }
+        .btn-gold { background: #D4AF37; color: #000; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-red { background: #B83119; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+        .btn-gray { background: #333; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+        .item-box { background: #1f1f1f; border: 1px solid #333; border-radius: 10px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; }
+        .item-box img { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; margin-bottom: 10px; }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; }
+        .badge-aprobada { background: #1e4620; color: #6ee7b7; }
+        .badge-pendiente { background: #453209; color: #fcd34d; }
+        .badge-oculta { background: #4c1d1d; color: #fca5a5; }
+        .oculto { display: none !important; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="menu container">
+            <a href="../index.html"><img src="../img/Index-logo.png" class="logo" alt="La Jalisco"></a>
+            <nav class="navbar">
+                <a href="../index.html">← Volver al sitio</a>
+                <span id="info-admin" style="color:#D4AF37; margin-left:15px;"></span>
+                <button type="button" id="btn-logout" class="btn-red oculto" style="margin-left:15px;">Cerrar sesión</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-wrap">
+        <!-- LOGIN CON CORREO AUTORIZADO -->
+        <section id="seccion-login" class="card-admin" style="max-width: 450px; margin: 3rem auto;">
+            <h1>Acceso Administrador</h1>
+            <p style="color:#aaa; font-size:0.9rem;">Ingresa con un correo electrónico autorizado por La Jalisco.</p>
+            <form id="form-login">
+                <div class="campo">
+                    <label>Correo autorizado</label>
+                    <input type="email" name="email" required placeholder="admin@lajalisco.com" value="admin@lajalisco.com">
+                </div>
+                <div class="campo">
+                    <label>Contraseña</label>
+                    <input type="password" name="password" required placeholder="••••" value="1234">
+                </div>
+                <button type="submit" class="btn-gold" style="width:100%;">Iniciar Sesión</button>
+            </form>
+        </section>
+
+        <section id="seccion-panel" class="oculto">
+            <div class="tabs">
+                <button type="button" class="tab-btn activo" data-tab="tab-menu">Gestión de Menú</button>
+                <button type="button" class="tab-btn" data-tab="tab-moderacion">Moderación de Reseñas</button>
+                <button type="button" class="tab-btn" data-tab="tab-mensajes">Mensajería y Auto-respuesta</button>
+                <button type="button" class="tab-btn" data-tab="tab-permisos">Roles y Permisos</button>
+            </div>
+
+            <!--GESTIÓN DE MENÚ -->
+            <div id="tab-menu" class="tab-contenido">
+                <div class="card-admin">
+                    <h2>Agregar / Editar Platillo</h2>
+                    <form id="form-producto">
+                        <input type="hidden" name="id" id="prod-id">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="campo">
+                                <label>Nombre del platillo</label>
+                                <input type="text" name="nombre" id="prod-nombre" required minlength="3">
+                            </div>
+                            <div class="campo">
+                                <label>Precio ($ MXN)</label>
+                                <input type="number" name="precio" id="prod-precio" required min="1" step="any">
+                            </div>
+                            <div class="campo">
+                                <label>Categoría</label>
+                                <select name="categoria" id="prod-categoria">
+                                    <option value="hamburguesas">Hamburguesas</option>
+                                    <option value="alitas">Alitas</option>
+                                    <option value="bebidas">Bebidas</option>
+                                    <option value="boneless">Boneless</option>
+                                    <option value="sushi">Sushi</option>
+                                </select>
+                            </div>
+                            <div class="campo">
+                                <label>Ruta de Imagen</label>
+                                <input type="text" name="imagen" id="prod-imagen" value="../img/Frame 1.png" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-gold">Guardar Platillo</button>
+                        <button type="button" id="btn-cancelar" class="btn-gray oculto">Cancelar edición</button>
+                    </form>
+                </div>
+
+                <div class="card-admin">
+                    <h2>Platillos en el Menú</h2>
+                    <div id="lista-admin" class="grid-cards"></div>
+                </div>
+            </div>
+
+            <!--mODERACIÓN DE RESEÑAS -->
+            <div id="tab-moderacion" class="tab-contenido oculto">
+                <div class="card-admin">
+                    <h2>Moderación de Comentarios y Reseñas</h2>
+                    <p style="color:#aaa;">Aprueba, oculta o elimina las opiniones enviadas por los visitantes.</p>
+                    <div id="lista-resenas-admin" class="grid-cards"></div>
+                </div>
+            </div>
+
+            <!--MENSAJERÍA Y RESPUESTA AUTOMÁTICA-->
+            <div id="tab-mensajes" class="tab-contenido oculto">
+                <div class="card-admin">
+                    <h2>Configurar Respuesta Automática</h2>
+                    <form id="form-autorespuesta">
+                        <div class="campo">
+                            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                <input type="checkbox" id="auto-activa" style="width:auto;">
+                                Activar respuesta automática para nuevos mensajes de contacto
+                            </label>
+                        </div>
+                        <div class="campo">
+                            <label>Mensaje automático en nombre de La Jalisco</label>
+                            <textarea id="auto-texto" rows="2"></textarea>
+                        </div>
+                        <button type="submit" class="btn-gold">Guardar Configuración</button>
+                    </form>
+                </div>
+
+                <div class="card-admin">
+                    <h2>Bandeja de Mensajes Directos</h2>
+                    <div id="lista-mensajes-admin" class="grid-cards"></div>
+                </div>
+            </div>
+
+            <!-- 4. PERMISOS Y USUARIOS AUTORIZADOS -->
+            <div id="tab-permisos" class="tab-contenido oculto">
+                <div class="card-admin">
+                    <h2>Autorizar Nuevo Correo / Administrador</h2>
+                    <form id="form-usuario">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="campo">
+                                <label>Nombre completo</label>
+                                <input type="text" name="nombre" required placeholder="Ej. Carlos López">
+                            </div>
+                            <div class="campo">
+                                <label>Correo autorizado</label>
+                                <input type="email" name="email" required placeholder="carlos@lajalisco.com">
+                            </div>
+                            <div class="campo">
+                                <label>Contraseña</label>
+                                <input type="password" name="password" required value="1234">
+                            </div>
+                            <div class="campo">
+                                <label>Rol asignado</label>
+                                <select name="rol">
+                                    <option value="moderador">Moderador (Solo reseñas/mensajes)</option>
+                                    <option value="superadmin">Superadmin (Control total)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <label style="display:flex; align-items:center; gap:8px; margin-bottom:1rem; color:#ccc;">
+                            <input type="checkbox" name="puede_publicar" checked style="width:auto;">
+                            Permitir publicar y modificar platillos en el menú
+                        </label>
+                        <button type="submit" class="btn-gold">Autorizar Usuario</button>
+                    </form>
+                </div>
+
+                <div class="card-admin">
+                    <h2>Control de Acceso y Permisos por Usuario</h2>
+                    <div id="lista-usuarios-admin" class="grid-cards"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../js/admin.js"></script>
+</body>
+</html>
