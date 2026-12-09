@@ -42,21 +42,16 @@
         </section>
 
         <section class="contacto-grid">
-            <form class="form-contacto">
-                
-                <!-- Paso 1: Tu mesa -->
+            <form class="form-contacto" id="form-reserva" method="POST">                
                 <div class="paso-reserva">
                     <h2>01 Tu mesa</h2>
                     
                     <label>¿Cuántas personas vienen?</label>
                     <div class="filtros">
-                        <button type="button" class="pill">1</button>
-                        <button type="button" class="pill activo">2 ✓</button>
-                        <button type="button" class="pill">3</button>
-                        <button type="button" class="pill">4</button>
-                        <button type="button" class="pill">5</button>
-                        <button type="button" class="pill">6</button>
-                        <button type="button" class="pill">7+</button>
+                        <button type="button" class="pill activo">3 - 6</button>
+                        <button type="button" class="pill">6 - 10</button>
+                        <button type="button" class="pill">10 - 15</button>
+                        <button type="button" class="pill">15 - 30</button>
                     </div>
 
                     <div class="reserva-fechas-hora">
@@ -70,7 +65,7 @@
                             <div class="filtros">
                                 <button type="button" class="pill">19:00</button>
                                 <button type="button" class="pill">19:30</button>
-                                <button type="button" class="pill activo">20:00 ✓</button>
+                                <button type="button" class="pill activo">20:00</button>
                                 <button type="button" class="pill">20:30</button>
                                 <button type="button" class="pill">21:00</button>
                                 <button type="button" class="pill">21:30</button>
@@ -108,7 +103,7 @@
                 
                 <div class="detalles-solicitud">
                     <h4>Tu solicitud de reserva</h4>
-                    <p><strong>Personas:</strong> 2 personas</p>
+                    <p><strong>Personas:</strong> 3 - 6 personas</p>
                     <p><strong>Fecha elegida:</strong> Sábado, 14 de noviembre de 2026</p>
                     <p><strong>Hora preferida:</strong> 20:00 h</p>
                 </div>
@@ -116,7 +111,9 @@
                 <p class="estado-envio">Pendiente de enviar</p>
                 <p>Enviar esta solicitud no confirma tu reserva. Nuestro equipo deberá confirmar la disponibilidad.</p>
 
-                <button type="submit" class="btn-r">Solicitar reserva →</button>
+                <button type="submit" form="form-reserva" class="btn-r">
+                    Solicitar reserva →
+                </button>
             </aside>
         </section>
     </main>

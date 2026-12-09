@@ -15,7 +15,7 @@ if ($metodo === 'GET') {
 if ($metodo === 'POST') {
     $entrada = json_decode(file_get_contents('php://input'), true) ?? [];
     $email = trim($entrada['email'] ?? '');
-    $password = trim($entrada['password'] ?? '');
+    $password = $entrada['password'] ?? '';
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === '') {
         responder(['error' => 'Ingresa un correo autorizado y tu contraseña'], 422);
@@ -26,7 +26,7 @@ if ($metodo === 'POST') {
     $stmt->execute(['e' => $email]);
     $user = $stmt->fetch();
 
-    if (!$user || $user['password'] !== $password) {
+   if (!$user || !password_verify($password, $user['password'])) {
         responder(['error' => 'Correo no autorizado o contraseña incorrecta'], 401);
     }
 

@@ -47,15 +47,14 @@
         <section id="seccion-login" class="card-admin" style="max-width: 450px; margin: 3rem auto;">
             <h1>Acceso Administrador</h1>
             <p style="color:#aaa; font-size:0.9rem;">Ingresa con un correo electrónico autorizado por La Jalisco.</p>
-            <form id="form-login">
+            <form id="form-login" method="POST">
                 <div class="campo">
                     <label>Correo autorizado</label>
                     <input type="email" name="email" required placeholder="admin@lajalisco.com" value="admin@lajalisco.com">
                 </div>
                 <div class="campo">
                     <label>Contraseña</label>
-                    <input type="password" name="password" required placeholder="••••" value="1234">
-                </div>
+                    <input type="password" name="password" required placeholder="Ingresa tu contraseña">                </div>
                 <button type="submit" class="btn-gold" style="width:100%;">Iniciar Sesión</button>
             </form>
         </section>
@@ -68,7 +67,7 @@
                 <button type="button" class="tab-btn" data-tab="tab-permisos">Roles y Permisos</button>
             </div>
 
-            <!--GESTIÓN DE MENÚ -->
+            <!-- GESTIÓN DE MENÚ-->
             <div id="tab-menu" class="tab-contenido">
                 <div class="card-admin">
                     <h2>Agregar / Editar Platillo</h2>
@@ -143,7 +142,7 @@
                 </div>
             </div>
 
-            <!-- 4. PERMISOS Y USUARIOS AUTORIZADOS -->
+            <!-- PERMISOS Y USUARIOS AUTORIZADOS -->
             <div id="tab-permisos" class="tab-contenido oculto">
                 <div class="card-admin">
                     <h2>Autorizar Nuevo Correo / Administrador</h2>

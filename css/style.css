@@ -3,7 +3,7 @@
 --bg-card:#111111;
 --text-color: #FFFFFF;
 --text-muted: #333333;
---color-primario: #B83119;
+--color-primario: #e9bd3a;
 --color-acento: #D4AF37;
 --espaciado: 16px;
 --radio-borde: 8px;
@@ -131,13 +131,13 @@ header {
     left: 50%;
     transform: translateX(-50%);
 
-    background-color: #B92E2E;
+    background-color: #e5a931;
     color: var(--bg-color);
 
     padding: 10px 20px;
     margin: 5px;
 
-    border: 2px solid #B92E2E;
+    border: 2px solid #e8cf3c;
     border-radius: 8px;
 
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);

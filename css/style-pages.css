@@ -3,7 +3,7 @@
 --bg-card:#111111;
 --text-color: #FFFFFF;
 --text-muted: #d2d2d2;
---color-primario: #B83119;
+--color-primario: #dfaf40;
 --color-acento: #D4AF37;
 --espaciado: 16px;
 --radio-borde: 8px;
@@ -300,17 +300,26 @@ main.container .menu-item img {
 
 main.container .menu-item h3 {
     color: var(--color-acento);
-    margin: 8px 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 4px 0 10px;
 }
 
 main.container .menu-item p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
     line-height: 1.5;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
 }
 
 main.container .card-footer {
     margin-top: auto;
     padding-top: 12px;
+    border-top: 1px solid #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 
